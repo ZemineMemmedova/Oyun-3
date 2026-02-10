@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <title>Document</title>
+        <style>
+            table { border-collapse: collapse }
+            td {  width: 100px; height: 100px; border: 1px solid #333;  
+                font: 2em Arial; color: orange; text-align: center; padding: 7px 10px }
+        </style>
+    </head>
+    <body>
+        <h1 id="h1"></h1>
+        <table id="cedvel"></table>
+
+        <script>
+            const h1 = document.getElementById('h1')
+            const cedvel = document.getElementById('cedvel')
+            let arr = ['']
+            let bos = []
+            for (let i = 1; i <= 15; i++) arr.push(i);
+
+            let kod = ''
+
+            for (let i = 1; i <= 4; i++) {
+                kod += '<tr>'
+                for (let j = 1; j <= 4; j++) {
+                    let ind = Math.floor(Math.random() * arr.length)
+                    kod += `<td id="x${i}${j}" onclick="shift(${i}, ${j})">${arr[ind]}</td>`
+                    if (arr[ind] == '') bos = [i, j]
+                    arr.splice(ind, 1)
+                }
+                kod += '</tr>'
+            }
+
+            cedvel.innerHTML = kod
+
+            function shift(i, j) {
+                if (i == bos[0] && Math.abs(j - bos[1]) == 1 ||
+                    j == bos[1] && Math.abs(i - bos[0]) == 1) {
+
+                    let carix = document.getElementById(`x${i}${j}`)
+                    let bosx = document.getElementById(`x${bos[0]}${bos[1]}`)
+
+                    bosx.innerHTML = carix.innerHTML
+                    carix.innerHTML = ''
+                    bos = [i, j]
+                    check()
+                }
+            }
+
+            function check() {
+                let x = 1
+                let say = 0
+                for (let i = 1; i <= 4; i++) {
+                    for (let j = 1; j <= 4; j++) {
+                        let xana = document.getElementById(`x${i}${j}`)
+                        if (xana.innerHTML == x) say++
+                        else return
+                        if (say >= 15) h1.innerHTML = "YOU WIN !!!"
+                        x++
+                        
+                    }
+                }
+            }
+        </script>
+    </body>
+</html>
